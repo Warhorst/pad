@@ -11,11 +11,10 @@ pub struct Shape {
     positions: HashSet<Position>
 }
 
-#[cfg(feature = "board_shape_macro")]
-/// Quickly create a Shape from a static string input.
-/// Uses indoc internally to handle string formatting.
+/// Create a Shape from a static string input.
+/// Uses [`indoc::indoc`] internally to handle string formatting.
 #[macro_export]
-macro_rules! shape {
+macro_rules! create_shape {
     ($string:expr) => {
         {
             use $crate::shape::Shape;
@@ -70,10 +69,9 @@ impl Shape {
 
 #[cfg(test)]
 mod tests {
-    #[cfg(feature = "board_shape_macro")]
     #[test]
     fn shape_macro_works() {
-        let shape = shape!{"
+        let shape = create_shape!{"
             XXXXXXXX
             XX    XX
             XX    XX

@@ -1,18 +1,22 @@
+use crate::{
+    bounds::Bounds,
+    p,
+    position::Position,
+    position_iter::PositionIter,
+    position_printer::{PositionPrinter, RenderStyle},
+    shape::Shape,
+};
+use std::{
+    collections::HashSet,
+    fmt::{Debug, Display, Formatter},
+    ops::{Index, IndexMut},
+};
+use thiserror::Error;
+
 pub mod line;
 pub mod parse;
 pub mod print;
-
-use thiserror::Error;
-
-use crate::bounds::Bounds;
-use crate::p;
-use crate::position::Position;
-use crate::position_iter::PositionIter;
-use crate::position_printer::{PositionPrinter, RenderStyle};
-use crate::shape::Shape;
-use std::collections::HashSet;
-use std::fmt::{Debug, Display, Formatter};
-use std::ops::{Index, IndexMut};
+pub mod area;
 
 /// A 2D board of tiles where the tiles can be access by positions.
 /// Orientation: The position (-inf, -inf) is top left and the position (+inf, +inf) is bottom right.
@@ -27,11 +31,10 @@ pub struct Board<T> {
     tiles: Vec<T>,
 }
 
-#[cfg(feature = "board_shape_macro")]
-/// Quickly create a Board from a static string input.
-/// Uses [indoc] internally to handle string formatting.
+/// Create a Board from a static string input.
+/// Uses [`indoc::indoc`] internally to handle string formatting.
 #[macro_export]
-macro_rules! board {
+macro_rules! create_board {
     ($string:expr) => {{
         use indoc::indoc;
         use $crate::board::Board;
@@ -796,7 +799,6 @@ mod tests {
         );
     }
 
-    #[cfg(feature = "board_shape_macro")]
     #[test]
     fn board_macro_works() {
         use super::Board;
@@ -828,7 +830,7 @@ mod tests {
             }
         }
 
-        let board: Board<Tile> = board! {"
+        let board: Board<Tile> = create_board! {"
             ........
             ..####..
             ..####..

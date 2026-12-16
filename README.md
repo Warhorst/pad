@@ -8,7 +8,6 @@ A library to work with positions, directions and more. It provides the following
 Optional Features
 - `bevy`: An integration for [Bevy](https://bevyengine.org/), which provides derives for bevys Reflect trait, alongside methods to convert a Position to and from a Vec2/3
 - `serde`: Provides for [serde](https://github.com/serde-rs/serde)s Serialize and Deserialize traits
-- `board_shape_macro`: Provide a macro to create a Shape from a string. Optional, as it uses [indoc](https://github.com/dtolnay/indoc) internally.
 
 ## Ideas
 A collections of ideas which could be implemented in this library:
